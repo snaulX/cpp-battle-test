@@ -31,7 +31,7 @@ int main(int argc, char** argv)
 	parser.add<io::SpawnSwordsman>(
 			[&world](auto command)
 			{
-				world.spawnUnit(
+				world.spawnSwordsman(
 						command.unitId,
 						{command.x, command.y},
 						command.hp,
@@ -40,9 +40,17 @@ int main(int argc, char** argv)
 						command.rending);
 			});
 	parser.add<io::SpawnHunter>(
-			[](auto command)
+			[&world](auto command)
 			{
-				//TODO
+				world.spawnHunter(
+						command.unitId,
+						{command.x, command.y},
+						command.hp,
+						command.agility,
+						command.strength,
+						command.range,
+						command.chance,
+						command.poison);
 			});
 	parser.add<io::March>([&world](auto command) { world.march(command.unitId, {command.targetX, command.targetY}); });
 

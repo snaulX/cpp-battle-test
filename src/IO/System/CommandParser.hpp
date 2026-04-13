@@ -8,12 +8,21 @@
 
 namespace sw::io
 {
+	template<typename T>
+	concept IsCommand = requires(T t)
+	{
+		{ t.Name };
+		t.visit(std::declval<CommandParserVisitor&>());
+	};
+
 	class CommandParser
 	{
 	public:
 		template <class TCommandData>
 		void add(std::function<void(TCommandData)> handler)
 		{
+			static_assert(IsCommand<TCommandData>, "Command must has Name field and 'visit' method");
+
 			std::string commandName = TCommandData::Name;
 			auto [it, inserted] = _commands.emplace(
 					commandName,

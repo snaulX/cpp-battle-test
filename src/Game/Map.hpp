@@ -23,6 +23,12 @@ namespace sw::game
 		bool isPositionFree(Position position) const;
 
 		void findTargets(uint32_t currentUnitId, Position currentPosition, std::vector<uint32_t>& outUnitIds) const;
+		void findTargetsInRange(
+				uint32_t currentUnitId,
+				Position currentPosition,
+				uint32_t minDist,
+				uint32_t maxDist,
+				std::vector<uint32_t>& outUnitIds) const;
 		bool tryGetNextPosition(Position currentPosition, Position targetPosition, Position& outPosition) const;
 
 		void move(uint32_t unitId, Position position);

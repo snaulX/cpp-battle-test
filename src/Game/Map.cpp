@@ -39,6 +39,31 @@ namespace sw::game
 		}
 	}
 
+	void Map::findTargetsInRange(
+			const uint32_t currentUnitId,
+			const Position currentPosition,
+			const uint32_t minDist,
+			const uint32_t maxDist,
+			std::vector<uint32_t>& outUnitIds) const
+	{
+		for (auto [unitId, unitPosition] : _positionByUnitId)
+		{
+			if (currentUnitId == unitId)
+			{
+				continue;
+			}
+			const uint32_t dx = static_cast<uint32_t>(
+					abs(static_cast<int64_t>(currentPosition.x) - static_cast<int64_t>(unitPosition.x)));
+			const uint32_t dy = static_cast<uint32_t>(
+					abs(static_cast<int64_t>(currentPosition.y) - static_cast<int64_t>(unitPosition.y)));
+			const uint32_t dist = std::max(dx, dy);
+			if (dist >= minDist && dist <= maxDist)
+			{
+				outUnitIds.push_back(unitId);
+			}
+		}
+	}
+
 	bool Map::tryGetNextPosition(
 			const Position currentPosition, const Position targetPosition, Position& outPosition) const
 	{
