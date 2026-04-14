@@ -123,7 +123,6 @@ namespace sw::core
 
 		void init();
 		void update();
-		void updatePhase(UpdateOrder phase);
 
 	private:
 		const uint32_t _id{0};

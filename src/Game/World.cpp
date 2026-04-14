@@ -1,7 +1,6 @@
 #include "World.hpp"
 
 #include "Core/PositionComponent.hpp"
-#include "Core/UpdateOrder.hpp"
 #include "Core/ActiveComponent.hpp"
 #include "Features/HealthComponent.hpp"
 #include "Features/HunterBehavior.hpp"
@@ -95,8 +94,8 @@ namespace sw::game
 		}
 		return !std::ranges::any_of(_entities, [](const auto& entity)
 		{
-			return entity->hasComponent<core::ActiveComponent>()
-				&& entity->getComponent<core::ActiveComponent>().isActive();
+			return entity->template hasComponent<core::ActiveComponent>()
+				&& entity->template getComponent<core::ActiveComponent>().isActive();
 		});
 	}
 
@@ -113,10 +112,7 @@ namespace sw::game
 
 		for (core::Entity* entity : snapshot)
 		{
-			for (auto phase = core::UpdateOrder::Begin; phase <= core::UpdateOrder::End; ++phase)
-			{
-				entity->updatePhase(phase);
-			}
+			entity->update();
 		}
 
 		for (const uint32_t id : _pendingRemovals)

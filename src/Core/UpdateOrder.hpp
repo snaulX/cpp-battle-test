@@ -12,14 +12,5 @@ namespace sw::core
 		Behavior, // executes unit's behavior
 		Effect, // applies effects to the unit
 		UnitState, // updates unit state, e.g. health
-
-		Begin = Behavior,
-		End = UnitState
 	};
-
-	inline UpdateOrder& operator++(UpdateOrder& order)
-	{
-		order = static_cast<UpdateOrder>(static_cast<uint8_t>(order) + 1);
-		return order;
-	}
 }

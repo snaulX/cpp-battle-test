@@ -1,7 +1,3 @@
-//
-// Created by alexa on 13.04.2026.
-//
-
 #include "Entity.hpp"
 
 namespace sw::core
@@ -26,16 +22,4 @@ namespace sw::core
 			comp->update();
 		}
 	}
-
-	void Entity::updatePhase(const UpdateOrder phase)
-	{
-		for (auto& comp : _updateOrder)
-		{
-			if (comp->getOrder() == phase)
-			{
-				comp->update();
-			}
-		}
-	}
-
 }
